@@ -1,0 +1,186 @@
+/* Global styles for the auth page */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+      Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #333;
+  }
+  
+
+/* === AUTH CONTAINER === */
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* Center vertically */
+  max-width: 100%;           /* Take full width */
+  max-width: 550px;      /* Limit max width on large screens */
+  box-sizing: border-box;
+  gap: 1.5rem;           /* Space between alert and card */      
+  margin-bottom:30px;
+  margin-top:30px;
+}
+
+/* === AUTH CARD === */
+.auth-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  width: 100%;           /* Full width of container minus padding */
+  max-width: 100%;       /* Prevent overflow */
+  padding: 30px;         /* Internal padding */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+}
+
+/* === ALERT ABOVE CARD === */
+.custom-alert {
+  width: 100%;
+  text-align: center;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-weight: 500;
+  box-sizing: border-box;
+  transition: opacity 0.3s ease-in-out;
+  margin-bottom:20px;
+}
+
+/* 🟢 SUCCESS ALERT */
+.custom-alert.success {
+  background-color: #e8f9ee;
+  color: #207f40;
+  border: 1px solid #bde5c8;
+}
+
+/* 🔴 ERROR ALERT */
+.custom-alert.error {
+  background-color: #ffe6e6;
+  color: #b30000;
+  border: 1px solid #f5b7b7;
+}
+
+
+  /* Header (Logo & Title) */
+  .auth-header {
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+  
+  .auth-header .logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #6e45ff, #8963ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 1rem;
+    box-shadow: 0 4px 15px rgba(110, 69, 255, 0.3);
+  }
+  
+  .auth-header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    color: #2c3e50;
+  }
+  
+  .auth-header p {
+    font-size: 1rem;
+    color: #576574;
+    margin-top: 0.25rem;
+  }
+  
+  
+  /* Tabs ("Login" / "Sign Up") */
+  .auth-tabs {
+    display: flex;
+    background-color: #fdfdfd;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  
+  .auth-tabs a {
+    flex: 1;
+    text-align: center;
+    padding: 1rem;
+    text-decoration: none;
+    color: #888;
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+  }
+  
+  .auth-tabs a.active-tab {
+    color: #6e45ff;
+    border-bottom-color: #6e45ff;
+  }
+  
+  /* Form content inside the card */
+  .auth-content {
+    padding: 2rem;
+  }
+  
+  .auth-form h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+  }
+  
+  .auth-form p {
+    color: #576574;
+    margin-bottom: 1.5rem;
+  }
+  
+  .auth-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: 0.875rem;
+  }
+  
+  .auth-form input,
+  .auth-form select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    box-sizing: border-box; /* Important for padding to work correctly */
+    margin-bottom: 1.25rem;
+    font-size: 1rem;
+  }
+  
+  .auth-form input:focus,
+  .auth-form select:focus {
+    outline: none;
+    border-color: #6e45ff;
+    background-color: #fff;
+    box-shadow: 0 0 0 2px rgba(110, 69, 255, 0.2);
+  }
+  
+  .btn-primary {
+    width: 100%;
+    padding: 0.875rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #2c3e50;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .btn-primary:hover {
+    background-color: #34495e;
+  }
+

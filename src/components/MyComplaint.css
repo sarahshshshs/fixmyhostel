@@ -1,0 +1,1385 @@
+/* =====================================================
+   GLOBAL STYLES
+===================================================== */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.complaint-container {
+  width: 100vw;
+  min-height: 100vh;
+  padding: 0;
+  background: rgb(240, 246, 255);
+  overflow-x: hidden;
+}
+
+/* =====================================================
+   HEADER SECTION
+===================================================== */
+.main-header {
+  background-color: #ffffff;
+  padding: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 10;
+  margin-bottom: 50px;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.usm-logo {
+  margin-left: 30px;
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.3;
+}
+
+.header-text h1 {
+  font-size: 1.2rem;
+  color: #222;
+  font-weight: 600;
+  margin: 0;
+}
+
+.header-text p {
+  font-size: 1.0rem;
+  color: #666;
+  margin: 2px 0 0 0;
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f9f9f9;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-right:30px;
+}
+
+.logout-btn:hover {
+  background-color: #efefef;
+  border-color: #aaa;
+  color: #111;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* =====================================================
+   MAIN NAVIGATION TABS
+===================================================== */
+.main-tabs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  background: #f8fafc;
+  padding: 0.5rem 1.2rem;
+  border-radius: 40px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  width: fit-content;
+  margin: 0 auto 2rem auto;
+}
+
+.main-tabs a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.6rem 1.0rem;
+  border-radius: 25px;
+  text-decoration: none;
+  background: #f1f5f9;
+  color: #374151;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.main-tabs a:hover {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.main-tabs a.active {
+  background: #000;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* =====================================================
+   DASHBOARD STATUS CARDS (FULL-WIDTH)
+===================================================== */
+
+/* === Page Content Wrapper === */
+.page-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 2rem 0;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* === Card Grid (Status Summary) === */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.2rem;
+  width: 100%;  /* full width inside container */
+}
+
+/* === Status Cards === */
+.status-card {
+  width: 100%; /* each card fills its grid cell */
+  border-radius: 18px;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.status-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.1);
+}
+
+/* === Card Header === */
+.status-card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #1e293b;
+}
+
+.status-card .card-header svg {
+  width: 22px;
+  height: 22px;
+}
+
+.status-card h2 {
+  font-size: 1.8rem;
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+/* === Color Variants === */
+.border-blue {
+  border: 2px solid #2563eb;
+  background: linear-gradient(145deg, rgba(219, 234, 254, 0.85), rgba(255, 255, 255, 0.7));
+}
+.border-blue .card-header svg,
+.border-blue h2 { color: #2563eb; }
+
+.border-yellow {
+  border: 2px solid #facc15;
+  background: linear-gradient(145deg, rgba(254, 249, 195, 0.85), rgba(255, 255, 255, 0.7));
+}
+.border-yellow .card-header svg,
+.border-yellow h2 { color: #f59e0b; }
+
+.border-purple {
+  border: 2px solid #a855f7;
+  background: linear-gradient(145deg, rgba(237, 233, 254, 0.85), rgba(255, 255, 255, 0.7));
+}
+.border-purple .card-header svg,
+.border-purple h2 { color: #a855f7; }
+
+.border-green {
+  border: 2px solid #22c55e;
+  background: linear-gradient(145deg, rgba(220, 252, 231, 0.85), rgba(255, 255, 255, 0.7));
+}
+.border-green .card-header svg,
+.border-green h2 { color: #22c55e; }
+
+
+
+
+/* =====================================================
+   COMPLAINT LIST SECTION
+===================================================== */
+
+/* === Complaints Section (Full Width Like Card Grid) === */
+.complaints-section {
+  margin-top:40px;
+  width: 100%; /* match card-grid width */
+  padding: 1.5rem 2rem;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.complaints-section:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+
+.complaints-section h2 {
+  margin-bottom: 1.2rem;
+  color: #111827;
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+/* Complaint Tabs */
+.complaint-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  background: #f8fafc;
+  padding: 1rem 1.5rem;
+  border-radius: 30px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.complaint-tabs button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 25px;
+  background: #f1f5f9;
+  color: #333;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.complaint-tabs button:hover {
+  background: #dce3ff;
+}
+
+.complaint-tabs button.active {
+  background: #000;
+  color: #fff;
+}
+
+/* Complaint Cards */
+.complaint-list {
+  display: grid;
+  gap: 1.2rem;
+}
+
+/* === Individual Complaint Card === */
+.complaint-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+  transition: all 0.25s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.complaint-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* === Left Section (Text Info) === */
+.complaint-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* === Right Section (Attachments) === */
+.attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  align-content: flex-start;
+  max-width: 200px;
+}
+
+.attachment-item {
+  width: 85px;
+  height: 85px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.attachment-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+.attachment-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+/* === Tags Row === */
+.complaint-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.status-tag,
+.priority-tag,
+.category-tag,
+.complaint-id {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  text-transform: capitalize;
+}
+
+.status-tag.pending { background: #fef3c7; color: #b45309; }
+.status-tag.inprogress { background: #dbeafe; color: #1d4ed8; }
+.status-tag.resolved { background: #dcfce7; color: #15803d; }
+.status-tag.rejected { background: #fee2e2; color: #b91c1c; }
+
+.priority-tag.high, .priority-tag.urgent { background: #fee2e2; color: #991b1b; }
+.priority-tag.medium { background: #fef9c3; color: #854d0e; }
+.priority-tag.low { background: #e0f2fe; color: #075985; }
+
+.category-tag { background: #f3f4f6; color: #374151; }
+.complaint-id { background: #e5e7eb; color: #111827; }
+
+/* === Complaint Title & Description === */
+.complaint-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.4rem;
+}
+
+.complaint-desc {
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin-bottom: 0.8rem;
+}
+
+/* === Complaint Info (Location & Date) === */
+.complaint-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.85rem;
+  color: #374151;
+}
+
+.complaint-info svg {
+  margin-right: 0.35rem;
+}
+
+/* === Withdraw Button === */
+.withdraw-btn {
+  align-self: flex-start;
+  background: #ef4444;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.withdraw-btn:hover {
+  background: #dc2626;
+}
+
+
+/* =====================================================
+   NO COMPLAINT FOUND
+===================================================== */
+.no-complaint {
+  text-align: center;
+  color: #6b7280;
+  padding: 2rem 0;
+}
+
+.no-complaint svg {
+  color: #9ca3af;
+  margin-bottom: 0.5rem;
+}
+
+/* =====================================================
+   MODAL STYLES (Withdraw + Media Preview)
+===================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-box {
+  background: #fff;
+  padding: 1.8rem;
+  border-radius: 16px;
+  max-width: 90%;
+  width: 400px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  animation: scaleIn 0.3s ease;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.confirm-btn,
+.cancel-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.2rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.confirm-btn {
+  background: #b30228;
+  color: #fff;
+}
+
+.confirm-btn:hover {
+  background: #9a0505;
+}
+
+.cancel-btn {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.cancel-btn:hover {
+  background: #d1d5db;
+}
+
+/* === Media Preview (Image/Video Modal) === */
+.preview-media {
+  max-width: 90vw;
+  max-height: 70vh;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+
+/* =====================================================
+   SUCCESS MESSAGE (WITHDRAW)
+===================================================== */
+
+/*/* === Modern Green Success Toast === */
+.top-success-toast {
+  position: fixed;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: #fff;
+  padding: 14px 26px;
+  border-radius: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+  z-index: 9999;
+  animation: toastFadeIn 0.4s ease-out, toastFadeOut 0.4s ease-in 3.5s forwards;
+  min-width: 300px;
+}
+
+.top-success-toast p {
+  margin: 0;
+  flex: 1;
+  text-align: center;
+  letter-spacing: 0.3px;
+  font-size: 0.95rem;
+}
+
+.top-success-toast .close-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #fff;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.top-success-toast .close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg);
+}
+
+@keyframes toastFadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -30px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes toastFadeOut {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -20px);
+  }
+}
+
+
+
+
+/* =====================================================
+   SUBMIT FORM SECTION
+===================================================== */
+.submit-form {
+  background: white;
+  width: 80%;
+  max-width: 1200px;
+  margin:  auto;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.submit-form h2 {
+  color: #111827;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.submit-form p {
+  color: #6b7280;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.emergency-box {
+  background: #fef3c7;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.emergency-box strong { color: #b91c1c; }
+
+.submit-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-row > div {
+  flex: 1;
+  min-width: 200px;
+}
+
+.submit-form label {
+  font-weight: 500;
+  color: #374151;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.submit-form input,
+.submit-form select,
+.submit-form textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  font-size: 0.95rem;
+  color: #111827;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.submit-form input:focus,
+.submit-form select:focus,
+.submit-form textarea:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+}
+
+.upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  background: #f9fafb;
+  cursor: pointer;
+  font-weight: 500;
+  color: #374151;
+  transition: all 0.3s ease;
+  width: fit-content;
+ 
+}
+
+.upload-btn:hover {
+  background: #f3f4f6;
+  border-color: #94a3b8;
+}
+/* =====================================================
+   ATTACHMENT PREVIEW (3 PER ROW, SAME SIZE)
+===================================================== */
+.attachments-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  justify-items: center;
+}
+
+.preview-item {
+  position: relative;
+  width: 100%;
+  max-width: 300px; /* Consistent size */
+  height: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.preview-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.preview-item img,
+.preview-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+}
+
+/* Remove (X) button */
+.remove-preview {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.remove-preview:hover {
+  background: rgba(239, 68, 68, 0.9);
+}
+
+/* =====================================================
+   SUBMIT BUTTON
+===================================================== */
+.submit-btn {
+  background: #0f172a;
+  color: white;
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+   margin-top:30px;
+}
+
+.submit-btn:hover {
+  background: #1e293b;
+}
+
+
+
+/* =====================================================
+   PROFILE PAGE (CLEAN TWO-COLUMN, RESPONSIVE DESIGN)
+===================================================== */
+.profile-container {
+  width: 100%;
+  min-height: 100vh;
+  background: rgb(240, 246, 255);
+  padding: 40px 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.profile-card {
+  background: #fff;
+  width: 70%;
+  max-width: 600px;
+  border-radius: 12px;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+}
+
+.profile-card h2 {
+  color: #111827;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.profile-subtext {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+/* === Form Layout === */
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.4rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  font-size: 0.95rem;
+  color: #111827;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+}
+
+.form-group input[disabled] {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}
+
+/* === Two-column row (Desasiswa + Room) === */
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.form-group.half {
+  flex: 1;
+}
+
+/* === Note section === */
+.note {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  border: 1px solid #fde68a;
+}
+
+/* === Reset Password Section === */
+.reset-section {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.reset-password-btn {
+  background: none;
+  border: none;
+  color: #d40808;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.reset-password-btn:hover {
+  color: #cb3503;
+}
+
+/* === Modal Overlay === */
+.reset-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+
+}
+
+/* === Modal Card (Enhanced Modern Design) === */
+
+
+.reset-card {
+
+  position: relative;
+  padding: 1.5rem 2rem;
+  border-radius: 14px;
+  max-width: 340px;
+  width: 80%;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  animation: fadeUp 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background:white;
+}
+
+
+/* Title */
+.reset-card h3 {
+  margin-bottom: 0.4rem;
+  color: #064e3b;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+}
+
+/* Text */
+.reset-card p {
+  color: #1f2937;
+  font-size: 0.95rem;
+  margin-bottom: 1.2rem;
+  line-height: 1.6;
+}
+
+/* Buttons */
+.send-btn,
+.cancel-btn {
+  border: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  margin: 0.5rem;
+  font-weight: 500;
+  transition: all 0.25s ease-in-out;
+}
+
+/* Send (success) button */
+.send-btn {
+  background: linear-gradient(90deg, #009303, #10a410);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(16, 164, 16, 0.3);
+}
+.send-btn:hover {
+  background: linear-gradient(90deg, #007a02, #0d990d);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(16, 164, 16, 0.45);
+}
+
+/* Cancel (danger) button */
+.cancel-btn {
+  background: linear-gradient(90deg, #d90429, #ef4444);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+}
+.cancel-btn:hover {
+  background: linear-gradient(90deg, #b91c1c, #dc2626);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(239, 68, 68, 0.45);
+}
+
+/* Sent message */
+.sent-msg {
+  color: #009303;
+  margin-top: 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  background: rgba(0, 147, 3, 0.1);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+
+
+/* === Animation === */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === Responsive === */
+@media (max-width: 700px) {
+  .profile-card {
+    width: 90%;
+    padding: 1.5rem;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+
+/* =====================================================
+   RESPONSIVE ADJUSTMENTS
+===================================================== */
+@media (max-width: 768px) {
+  .status-card { width: 100%; }
+  .complaint-meta { flex-direction: column; gap: 4px; }
+  .complaints-section { margin: 1rem; padding: 1.2rem; }
+  .complaint-card { padding: 0.9rem; }
+  .profile-card { padding: 2rem; }
+  .profile-card h2 { font-size: 1.4rem; }
+  .profile-row { flex-direction: column; }
+}
+
+@media (max-width: 600px) {
+  .form-row, .profile-row { flex-direction: column; }
+  .profile-container { padding: 1.5rem; }
+}
+/* Add to your existing MyComplaint.css */
+
+/* Header Right Section */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Notification Bell */
+.notification-container {
+  position: relative;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  color: #666;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn:hover {
+  background-color: #f0f2f5;
+  color: #333;
+}
+
+.notification-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  background-color: #ff4d4f;
+  border-radius: 50%;
+}
+
+/* Notification Dropdown */
+.notification-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 300px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.notification-header {
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.notification-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.notification-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+  color: #555;
+}
+
+.notification-item.new {
+  background-color: #f0f7ff;
+}
+
+.notification-item:last-child {
+  border-bottom: none;
+}
+
+.no-notifications {
+  padding: 30px;
+  text-align: center;
+  color: #999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Complaint Card Updates */
+.complaint-meta {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #555;
+}
+
+.resolved-date {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #28a745; /* Green color */
+  font-weight: 500;
+}
+
+/* ============================================= */
+/* === FEEDBACK UI - PIXEL PERFECT STYLING === */
+/* ============================================= */
+
+/* 1. The "Provide Feedback" Button on the Card */
+.feedback-btn {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #000000; /* Pure Black */
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  width: fit-content; /* Ensures it doesn't stretch */
+}
+
+.feedback-btn:hover {
+  background-color: #333333; /* Dark Grey on hover */
+}
+
+.feedback-btn:active {
+  transform: scale(0.98);
+}
+
+/* 2. The Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Dark semi-transparent bg */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+/* 3. The Feedback Modal Box */
+.feedback-modal-box {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 550px; /* Match screenshot width */
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  position: relative;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 4. Modal Header */
+.fb-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.fb-modal-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111;
+}
+
+.fb-modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.fb-modal-close:hover {
+  background-color: #f5f5f5;
+  color: #000;
+}
+
+.fb-modal-subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 24px;
+  margin-top: 0;
+}
+
+/* 5. Form Fields */
+.fb-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+/* Star Rating Area */
+.star-rating-container {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Space between stars and text */
+  margin-bottom: 24px;
+}
+
+.stars-wrapper {
+  display: flex;
+  gap: 4px;
+}
+
+.star-icon {
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.star-icon.active {
+  /* Active: Yellow fill */
+  color: #fbbf24; /* Tailwind Amber-400 */
+  fill: #fbbf24;
+}
+
+.star-icon:hover {
+  transform: scale(1.1);
+}
+
+.rating-label-text {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Comment Textarea */
+.fb-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #333;
+  background-color: #fafafa; /* Slight grey bg like image */
+  resize: vertical;
+  box-sizing: border-box;
+  margin-bottom: 24px;
+}
+
+.fb-textarea::placeholder {
+  color: #a1a1aa;
+}
+
+.fb-textarea:focus {
+  outline: none;
+  border-color: #000; /* Black border on focus */
+  background-color: #fff;
+}
+
+/* 6. Modal Actions (Buttons) */
+.fb-modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-submit-fb {
+  background-color: #000; /* Black */
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: 1px solid #000;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-submit-fb:hover {
+  background-color: #333;
+}
+
+.btn-cancel-fb {
+  background-color: #fff;
+  color: #333;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: 1px solid #e4e4e7;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-cancel-fb:hover {
+  background-color: #f9f9f9;
+  border-color: #d4d4d8;
+}
